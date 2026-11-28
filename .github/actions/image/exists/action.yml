@@ -106,8 +106,11 @@ runs:
       shell: bash
       run: |
         set -x
-        echo "hit=$hit" >> $GITHUB_OUTPUT
-        echo "miss=$miss" >> $GITHUB_OUTPUT
+        if [[ -n "$hit" ]]; then
+          echo "hit=$hit" >> $GITHUB_OUTPUT
+        else
+          echo "miss=$miss" >> $GITHUB_OUTPUT
+        fi
       env:
         hit: ${{ steps.exists.outputs.image || steps.apache-exists.outputs.image }}
         miss: ${{ steps.tag.outputs.tags }}
