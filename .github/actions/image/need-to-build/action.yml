@@ -72,7 +72,7 @@ runs:
 
     - name: Check image by Git SHA
       id: by-sha
-      if: ${{ steps.by-ctx.outputs.image == '' }}
+      if: ${{ steps.by-ctx.outputs.hit == '' }}
       uses: $/.github/actions/image/exists
       with:
         image-name: ${{ inputs.image-name }}
