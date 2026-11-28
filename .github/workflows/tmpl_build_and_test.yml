@@ -110,6 +110,7 @@ jobs:
     #   GITHUB_TOKEN with write privileges, it doesn't grant access for other
     #   repositories to write.
     permissions:
+      contents: read
       packages: write
     outputs:
       uid: ${{ steps.variables.outputs.uid }}

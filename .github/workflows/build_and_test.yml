@@ -37,6 +37,7 @@ on:
 jobs:
   default:
     permissions:
+      contents: read
       packages: write
     name: Run
     uses: ./.github/workflows/tmpl_build_and_test.yml
@@ -47,6 +48,7 @@ jobs:
 
   rockylinux-8-java21-build-only:
     permissions:
+      contents: read
       packages: write
     name: Run
     uses: ./.github/workflows/tmpl_build_and_test.yml
@@ -57,6 +59,7 @@ jobs:
 
   debian-13-java25-build-only:
     permissions:
+      contents: read
       packages: write
     name: Run
     uses: ./.github/workflows/tmpl_build_and_test.yml
