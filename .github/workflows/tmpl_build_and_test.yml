@@ -154,7 +154,7 @@ jobs:
           RUN echo "${USER} ALL=NOPASSWD: ALL" > "/etc/sudoers.d/hadoop-build-${USER_ID}"
           UserSpecificDocker
         env:
-          base_image: ${{ steps.need-to-build.outputs.sha_tag }}
+          base_image: ${{ steps.need-to-build.outputs.hit || steps.need-to-build.outputs.sha_tag }}
       - name: Build and push ${{ inputs.os }} build image for ${{ inputs.branch }}
         id: docker_build_gha
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
