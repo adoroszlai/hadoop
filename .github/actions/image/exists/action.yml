@@ -75,7 +75,7 @@ runs:
       if: steps.tag.outputs.tags != ''
       shell: bash
       run: |
-        if docker manifest inspect "$DOCKER_METADATA_OUTPUT_TAGS"; then
+        if docker image pull "$DOCKER_METADATA_OUTPUT_TAGS"; then
           echo "image=$DOCKER_METADATA_OUTPUT_TAGS" >> $GITHUB_OUTPUT
         fi
 
