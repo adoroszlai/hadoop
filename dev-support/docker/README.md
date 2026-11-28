@@ -26,11 +26,9 @@ the other. Different platforms have different toolchains. Some packages tend to 
 across platforms and most commonly, a package that's readily available in one platform's toolchain
 isn't available on another. We thus, resort to building and installing the package from source,
 causing duplication of code since this needs to be done for all the Dockerfiles pertaining to all
-the platforms. We need a system to track a dependency - for a package - for a platform
-
-- (and optionally) for a release. Thus, there's a lot of diversity that needs to be handled for
-  managing package dependencies and
-  `pkg-resolver` caters to that.
+the platforms. We need a system to track a dependency - for a package - for a platform (and
+optionally) for a release. Thus, there's a lot of diversity that needs to be handled for managing
+package dependencies and `pkg-resolver` caters to that.
 
 ## Supported platforms
 
