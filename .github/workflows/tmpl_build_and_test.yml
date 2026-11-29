@@ -123,7 +123,8 @@ jobs:
         uses: $/.github/actions/image/need-to-build
         with:
           image-name: gha-build-${{ inputs.os }}
-          context-hash: > ${{ hashFiles(
+          context-hash: >
+            ${{ hashFiles(
               'dev-support/docker/Dockerfile_${{ inputs.os }}',
               'dev-support/docker/hadoop_env_checks.sh',
               'dev-support/docker/pkg-resolver/**'
