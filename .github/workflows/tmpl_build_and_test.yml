@@ -87,7 +87,7 @@ jobs:
         run: |
           # Convert to lowercase to meet Docker repo name requirement
           REPO_OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          echo "build_image_url=ghcr.io/${REPO_OWNER}/hadoop-gha-build-${{ inputs.os }}:${{ inputs.branch }}-${{ github.run_id }}" >> $GITHUB_OUTPUT
+          echo "build_image_url=ghcr.io/${REPO_OWNER}/gha-build-${{ inputs.os }}:${{ inputs.branch }}-${{ github.run_id }}" >> $GITHUB_OUTPUT
   build-image:
     name: Build Image ${{ inputs.os }}-${{ inputs.branch }}
     runs-on: ubuntu-24.04
@@ -122,7 +122,7 @@ jobs:
         id: need-to-build
         uses: $/.github/actions/image/need-to-build
         with:
-          image-name: hadoop-gha-build-${{ inputs.os }}
+          image-name: gha-build-${{ inputs.os }}
           context-hash: > ${{ hashFiles(
               'dev-support/docker/Dockerfile_${{ inputs.os }}',
               'dev-support/docker/hadoop_env_checks.sh',
