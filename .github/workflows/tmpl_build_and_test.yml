@@ -82,7 +82,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: ./.github/actions/build_image_url
+      - uses: $/.github/actions/build_image_url
         id: img
         with:
           os: ${{ inputs.os }}
@@ -117,7 +117,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: ./.github/actions/build_image
+      - uses: $/.github/actions/build_image
         id: build_img
         with:
           branch: ${{ inputs.branch }}
