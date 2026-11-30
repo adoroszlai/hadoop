@@ -44,9 +44,11 @@ runs:
         h=${{ hashFiles(
             '$DOCKERFILE',
             'dev-support/docker/hadoop_env_checks.sh',
-            'dev-support/docker/pkg-resolver/**'
+            'dev-support/docker/pkg-resolver/**',
+            verbose=true
           ) }}
         echo "value=$h" >> "$GITHUB_OUTPUT"
+        exit 1
       env:
         DOCKERFILE: dev-support/docker/Dockerfile_${{ inputs.os }}
     - name: Check for existing image
