@@ -36,17 +36,25 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: Get context hash
+      id: context-hash
+      shell: bash
+      run: |
+        set -x
+        h=${{ hashFiles(
+            '$DOCKERFILE',
+            'dev-support/docker/hadoop_env_checks.sh',
+            'dev-support/docker/pkg-resolver/**'
+          ) }}
+        echo "value=$h" >> "$GITHUB_OUTPUT"
+      env:
+        DOCKERFILE: dev-support/docker/Dockerfile_${{ inputs.os }}
     - name: Check for existing image
       id: need-to-build
       uses: $/.github/actions/image/need-to-build
       with:
         image-name: gha-build-${{ inputs.os }}
-        context-hash: >
-          ${{ hashFiles(
-            'dev-support/docker/Dockerfile_${{ inputs.os }}',
-            'dev-support/docker/hadoop_env_checks.sh',
-            'dev-support/docker/pkg-resolver/**'
-          ) }}
+        context-hash: ${{ steps.context-hash.outputs.value }}
     - name: Login to GitHub Container Registry
       uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
       with:
