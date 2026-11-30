@@ -41,10 +41,6 @@ jobs:
       packages: write
     name: Run
     uses: ./.github/workflows/tmpl_build_and_test.yml
-    with:
-      java: 17
-      os: ubuntu_24
-      jobs: '[ "build-only" ]' # FIXME
 
   rockylinux-8-java21-build-only:
     permissions:
