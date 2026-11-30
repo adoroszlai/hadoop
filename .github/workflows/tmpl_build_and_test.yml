@@ -82,6 +82,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          # checkout needed only to use our own action
+          sparse-checkout: |
+            .github/actions
       - uses: $/.github/actions/build_image_url
         id: img
         with:
@@ -117,6 +120,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          sparse-checkout: |
+            .github/actions
+            dev-support/docker
       - uses: $/.github/actions/build_image
         id: build_img
         with:
