@@ -195,19 +195,21 @@ jobs:
         with:
           distribution: zulu
           java-version: ${{ inputs.java }}
-          cache: 'maven'
-          cache-read-only: ${{ !inputs.write-java-cache }}
-          cache-jdk: false
           check-latest: false
           show-download-progress: true
-      - name: Seed cache
-        if: ${{ steps.setup-java.outputs.cache-hit != 'true' && inputs.write-java-cache }}
-        shell: bash
-        run: |
-          ./mvnw $MAVEN_ARGS dependency:resolve-plugins -Dsilent=true
       - name: Build
         shell: bash
         run: ./mvnw $MAVEN_ARGS clean install -Dtest=void
+      - name: Seed cache
+        shell: bash
+        run: |
+          find ~/.m2/repository -type f | sort > before.list
+          ./mvnw $MAVEN_ARGS dependency:resolve-plugins -Dsilent=true
+          find ~/.m2/repository -type f | sort > after.list
+      - name: List after resolve-plugins
+        shell: bash
+        run: |
+          diff -uw before.list after.list
       - name: Store own jars for tests
         if:  ${{ inputs.save-build-artifacts }}
         uses: actions/upload-artifact@v7

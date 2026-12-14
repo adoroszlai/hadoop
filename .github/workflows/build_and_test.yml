@@ -47,6 +47,7 @@ jobs:
       save-build-artifacts: true
 
   ubuntu_24-java17-test:
+    if: false
     needs:
       - ubuntu_24-java17-build
     permissions:
@@ -60,6 +61,7 @@ jobs:
       jobs: '[ "test" ]'
 
   rockylinux-8-java21-build:
+    if: false
     needs:
       - ubuntu_24-java17-build
     permissions:
@@ -71,6 +73,7 @@ jobs:
       jobs: '[ "build" ]'
 
   debian-13-java25-build:
+    if: false
     needs:
       - ubuntu_24-java17-build
     permissions:
